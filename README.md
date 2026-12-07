@@ -131,6 +131,6 @@ git clone https://github.com/m20104600/auratab-newtab.git
 - `bookmarks`（可选权限）：仅在用户主动点击「导入书签」时按需动态授权。
 - `host_permissions`（仅限 `api.github.com` 与 `github.com`）：用于 GitHub 登录与私有 Gist 同步。
 
-## License
+## 开源许可
 
-MIT
+本项目基于 [MIT License](LICENSE) 开源。
