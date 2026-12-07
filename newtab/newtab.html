@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark" data-wallpaper="aurora">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新标签页 · 灵签主页</title>
+  <script src="boot.js"></script>
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <!-- 环境弥散流光背景层 -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- 顶部状态与快捷操作栏 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-badge">
+          <img src="../icons/icon-48.png" alt="" width="24" height="24" class="brand-icon">
+          <span class="brand-name">灵签主页</span>
+        </div>
+        <button type="button" id="topAddBookmarkBtn" class="glass-pill-btn" title="添加新收藏">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>添加收藏</span>
+        </button>
+        <button type="button" id="openImportBtn" class="glass-pill-btn subtle-hide-sm" title="一键导入浏览器原生书签">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>导入书签</span>
+        </button>
+        <button type="button" id="openAutoClassifyBtn" class="glass-pill-btn smart-pill-btn" title="多维度智能自动分类与整理">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+            <path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+          </svg>
+          <span>智能分类</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <!-- GitHub 登录与同步状态胶囊 -->
+        <div class="sync-pill-group">
+          <button type="button" id="openSyncBtn" class="sync-account-btn" title="GitHub 账号登录与私有 Gist 云同步">
+            <img id="userAvatarImg" class="user-avatar" alt="" width="20" height="20" hidden>
+            <svg id="githubDefaultIcon" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span id="syncStatusDot" class="sync-dot" data-state="offline"></span>
+            <span id="syncBtnLabel">登录同步</span>
+          </button>
+          <button type="button" id="quickSyncNowBtn" class="icon-circle-btn sync-quick-btn" hidden title="立即与 GitHub Gist 同步">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 两种布局方案一键实测切换开关 -->
+        <div id="layoutModeSwitch" class="layout-mode-switch" role="group" aria-label="布局视图方案切换">
+          <button type="button" data-density="standard" class="layout-switch-btn is-active" title="方案 A：通透弱边框信息卡片">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="4" width="18" height="6" rx="1.8"/><rect x="3" y="14" width="18" height="6" rx="1.8"/>
+            </svg>
+            <span>卡片</span>
+          </button>
+          <button type="button" data-density="compact" class="layout-switch-btn" title="方案 B：无框悬浮大图标阵列">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/>
+            </svg>
+            <span>图标</span>
+          </button>
+        </div>
+
+        <!-- 明暗主题快速切换 -->
+        <button type="button" id="toggleThemeBtn" class="icon-circle-btn" title="切换明暗主题">
+          <svg id="themeIcon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- 个性化与备份设置 -->
+        <button type="button" id="openSettingsBtn" class="icon-circle-btn" title="主页个性化与数据备份设置">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 聚焦英雄区：极简时钟 + 多引擎聚合搜索框 -->
+    <section class="hero-section">
+      <div id="clockBlock" class="clock-block" data-clock-style="aurora">
+        <div id="clockTime" class="clock-time" aria-label="当前时间" title="点击可快速切换时钟风格">
+          <span id="clockHour" class="clock-unit">--</span><span class="clock-colon">:</span><span id="clockMinute" class="clock-unit">--</span><span id="clockSecWrap" class="clock-sec-wrap"><span class="clock-sec-colon">:</span><span id="clockSecond" class="clock-unit clock-sec-unit">--</span></span>
+        </div>
+        <button type="button" id="clockDate" class="clock-date-pill" title="点击展开 / 收起农历月历" aria-expanded="false" aria-controls="calendarPopover">
+          <span id="clockGregorian" class="date-gregorian"></span>
+          <span class="date-sep" aria-hidden="true"></span>
+          <span id="clockWeekday" class="date-weekday"></span>
+          <span class="date-sep" aria-hidden="true"></span>
+          <span id="clockLunar" class="date-lunar"></span>
+          <svg class="date-cal-caret" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </button>
+
+        <!-- 方案 B：悬浮农历月历弹层（点击日期胶囊展开，不占主页空间） -->
+        <div id="calendarPopover" class="calendar-popover" hidden role="region" aria-label="农历月历">
+          <div class="cal-header">
+            <div class="cal-title-group">
+              <strong id="calMonthTitle" class="cal-month-title">2026年 12月</strong>
+              <span id="calLunarYearTag" class="cal-year-tag">丙午年</span>
+            </div>
+            <div class="cal-nav-group">
+              <button type="button" id="calPrevMonthBtn" class="cal-nav-btn" title="上个月" aria-label="上个月">‹</button>
+              <button type="button" id="calTodayBtn" class="cal-today-btn" title="回到今天">今</button>
+              <button type="button" id="calNextMonthBtn" class="cal-nav-btn" title="下个月" aria-label="下个月">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="is-weekend">六</span><span class="is-weekend">日</span>
+          </div>
+          <div id="calDaysGrid" class="cal-days-grid"></div>
+          <div id="calFooterDetail" class="cal-footer-detail"></div>
+        </div>
+      </div>
+
+      <div class="search-wrapper" id="searchWrapper">
+        <form id="searchForm" class="search-bar" autocomplete="off">
+          <button type="button" id="engineSwitchBtn" class="engine-btn" title="点击或按 Tab 键切换搜索引擎">
+            <span id="engineIconSlot" class="engine-icon"></span>
+            <span id="engineNameSlot" class="engine-name">Bing</span>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索网页，或输入关键字瞬时检索已收藏书签..."
+            aria-label="搜索网页或筛选已收藏书签"
+          >
+
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" hidden title="清空输入 (Esc)">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+          </button>
+          <kbd class="search-shortcut-hint" id="shortcutHint">Ctrl K</kbd>
+        </form>
+
+        <!-- 搜索引擎下拉面板 -->
+        <div id="engineDropdown" class="engine-dropdown" hidden></div>
+
+        <!-- 搜索与收藏瞬时直达建议面板 -->
+        <div id="searchSuggestPanel" class="search-suggest-panel" hidden></div>
+      </div>
+    </section>
+
+    <!-- 智能分类后常驻预览确认条（满意保留 / 不满意随时一键撤回） -->
+    <div id="classifyReviewBar" class="classify-review-bar" hidden>
+      <div class="review-bar-info">
+        <span class="review-bar-badge">效果预览中</span>
+        <span id="classifyReviewText">您可以自由切换各分类查看整理效果，不满意可随时一键撤回。</span>
+      </div>
+      <div class="review-bar-actions">
+        <button type="button" id="reviewUndoBtn" class="btn-danger-outline">↩ 不满意，撤回还原</button>
+        <button type="button" id="reviewConfirmBtn" class="review-confirm-btn">✓ 满意，保留分类</button>
+      </div>
+    </div>
+
+    <!-- PT 高清重绘图标常驻预览确认条（支持一键撤回原图标或确认定稿） -->
+    <div id="ptIconsReviewBar" class="classify-review-bar" hidden>
+      <div class="review-bar-info">
+        <span class="review-bar-badge">高清图标预览</span>
+        <span id="ptIconsReviewText">已为当前页面的 PT 站点替换为高清矢量重绘图标，您可随时对比撤回或确认定稿。</span>
+      </div>
+      <div class="review-bar-actions">
+        <button type="button" id="ptIconsUndoBtn" class="btn-danger-outline">↩ 撤回为原图标</button>
+        <button type="button" id="ptIconsConfirmBtn" class="review-confirm-btn">✓ 满意，确认定稿</button>
+      </div>
+    </div>
+
+    <!-- 分类胶囊导航栏 -->
+    <nav class="category-bar-wrap" aria-label="书签分类导航">
+      <div id="categoryBar" class="category-bar"></div>
+      <button type="button" id="openAllInCategoryBtn" class="cat-add-btn" title="在后台一键打开当前分类下的全部网页">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        <span>打开全部</span>
+      </button>
+      <button type="button" id="addCategoryBtn" class="cat-add-btn" title="新建收藏分类">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+        <span>新分类</span>
+      </button>
+    </nav>
+
+    <!-- 收藏卡片主网格区 -->
+    <main class="bookmarks-stage" id="bookmarksStage">
+      <div id="filterStatusBanner" class="filter-banner" hidden>
+        <span id="filterStatusText"></span>
+        <button type="button" id="exitFilterBtn" class="text-link-btn">返回全部分类视图</button>
+      </div>
+
+      <div id="bookmarkGrid" class="bookmark-grid" data-density="standard"></div>
+    </main>
+  </div>
+
+  <!-- 自定义毛玻璃右键上下文菜单 -->
+  <div id="contextMenu" class="context-menu" hidden role="menu"></div>
+
+  <!-- 全局轻提示 Toast（支持附带“撤销”快捷动作按钮） -->
+  <div id="globalToast" class="global-toast" hidden role="status" aria-live="polite">
+    <span id="globalToastText"></span>
+    <button type="button" id="globalToastActionBtn" class="toast-action-btn" hidden></button>
+  </div>
+
+  <!-- ==================== 模态框 1：新建 / 编辑收藏 ==================== -->
+  <dialog id="bookmarkDialog" class="glass-dialog" closedby="any" aria-labelledby="bmDialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="bmDialogTitle" class="dialog-title">添加收藏</h1>
+        <button type="button" class="dialog-close-btn" data-close-dialog="bookmarkDialog" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <form id="bmDialogForm" class="dialog-form">
+        <div class="bm-icon-studio">
+          <div class="bm-studio-preview">
+            <img id="bmDialogIconImg" alt="图标预览" width="52" height="52">
+          </div>
+          <div class="bm-studio-actions">
+            <div id="bmDialogIconHint" class="bm-studio-hint">自动获取网站高清图标（无图标则自动生成艺术图形）</div>
+            <div class="bm-studio-btns">
+              <button type="button" id="bmShuffleArtBtn" class="secondary-sm-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>
+                </svg>
+                <span>换一款艺术图形</span>
+              </button>
+              <button type="button" id="bmRestoreFavBtn" class="secondary-sm-btn" hidden>恢复原网站图标</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="bmTitleField">网站名称</label>
+          <input type="text" id="bmTitleField" placeholder="例如：GitHub / 技术文档" required autocomplete="off" autofocus>
+        </div>
+
+        <div class="form-field">
+          <label for="bmUrlField">网页地址 (URL)</label>
+          <input type="text" id="bmUrlField" placeholder="https://example.com" required autocomplete="off">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <div class="field-head-inline">
+              <label for="bmCategorySelect">所属分类</label>
+              <span id="bmSmartMatchBadge" class="smart-match-badge" hidden></span>
+            </div>
+            <select id="bmCategorySelect"></select>
+          </div>
+          <div class="form-field">
+            <label for="bmNoteField">简短备注 <span class="label-muted">(选填)</span></label>
+            <input type="text" id="bmNoteField" placeholder="便于检索的说明..." maxlength="60" autocomplete="off">
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="bmPinnedField">
+          <span>置顶到该分类最前排显示</span>
+        </label>
+
+        <footer class="dialog-footer">
+          <button type="button" id="bmDeleteInModalBtn" class="btn-danger" hidden>删除收藏</button>
+          <div class="footer-spacer"></div>
+          <button type="button" class="btn-ghost" data-close-dialog="bookmarkDialog">取消</button>
+          <button type="submit" class="btn-primary">保存收藏</button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ==================== 模态框 2：新建 / 编辑分类（含磁铁自动吸纳规则） ==================== -->
+  <dialog id="categoryDialog" class="glass-dialog dialog-md" closedby="any" aria-labelledby="catDialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="catDialogTitle" class="dialog-title">新建分类</h1>
+        <button type="button" class="dialog-close-btn" data-close-dialog="categoryDialog" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <form id="catDialogForm" class="dialog-form">
+        <div class="form-field">
+          <label for="catNameField">分类名称</label>
+          <input type="text" id="catNameField" placeholder="例如：日常办公 / 内网 NAS / AI 工具" maxlength="20" required autocomplete="off" autofocus>
+        </div>
+
+        <div class="form-field">
+          <label>选择分类矢量图标</label>
+          <div id="catIconPicker" class="cat-icon-picker"></div>
+        </div>
+
+        <div class="magnet-rules-box">
+          <div class="magnet-rules-header">
+            <strong>自动吸纳规则（磁铁分类 · 选填）</strong>
+            <span>以后新收藏或整理网页时，满足任一条件将自动归入此分类</span>
+          </div>
+
+          <div class="form-field">
+            <label>绑定领域特征包（点击多选）</label>
+            <div id="catRuleTopicsPicker" class="topic-tags-picker"></div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="catRuleDomainsInput">域名或主机 IP 包含 <span class="label-muted">(逗号分隔)</span></label>
+              <input type="text" id="catRuleDomainsInput" placeholder="如 github.com, 192.168.1." autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="catRuleKeywordsInput">标题或路径关键词 <span class="label-muted">(逗号分隔)</span></label>
+              <input type="text" id="catRuleKeywordsInput" placeholder="如 API, 公益, 仪表盘" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <footer class="dialog-footer">
+          <button type="button" id="catDeleteInModalBtn" class="btn-danger" hidden>删除分类</button>
+          <div class="footer-spacer"></div>
+          <button type="button" class="btn-ghost" data-close-dialog="categoryDialog">取消</button>
+          <button type="submit" class="btn-primary">保存分类</button>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- ==================== 模态框 3：GitHub 账号登录与私有 Gist 云同步 ==================== -->
+  <dialog id="syncDialog" class="glass-dialog dialog-md" closedby="any" aria-labelledby="syncDialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="syncDialogTitle" class="dialog-title">GitHub 登录与私有 Gist 云同步</h1>
+        <button type="button" class="dialog-close-btn" data-close-dialog="syncDialog" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <!-- 未登录视图 -->
+      <div id="syncLoggedOutView" class="sync-view">
+        <div class="info-callout">
+          <strong>数据 100% 归您私有：</strong>所有书签与配置将加密传输并保存在您 GitHub 账号下的私有 Secret Gist 中（仅需最小 <code>gist</code> 权限），新设备登录同一账号即可自动识别并恢复全部收藏。
+        </div>
+
+        <div class="auth-mode-tabs" role="tablist">
+          <button type="button" id="tabPatMode" class="auth-tab is-active" role="tab">快捷令牌登录 (推荐 · 免配置)</button>
+          <button type="button" id="tabDeviceMode" class="auth-tab" role="tab">OAuth 设备码网页授权</button>
+        </div>
+
+        <!-- 模式 1：PAT 快捷登录 -->
+        <form id="patLoginForm" class="dialog-form">
+          <div class="step-guide-box">
+            <div class="step-line">
+              <span class="step-num">1</span>
+              <span>点击下方按钮前往 GitHub（已自动填好备注并仅勾选 <code>gist</code> 最小权限），滑到底部点击 <strong>Generate token</strong>：</span>
+            </div>
+            <button type="button" id="openGithubTokenPageBtn" class="github-jump-btn">
+              <span>前往 GitHub 一键生成专属同步令牌</span>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label for="githubTokenInput">2. 粘贴生成的 GitHub Token</label>
+            <input type="password" id="githubTokenInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" required autocomplete="off">
+          </div>
+
+          <footer class="dialog-footer">
+            <button type="button" class="btn-ghost" data-close-dialog="syncDialog">稍后再说</button>
+            <button type="submit" id="patLoginSubmitBtn" class="btn-primary">验证登录并开启同步</button>
+          </footer>
+        </form>
+
+        <!-- 模式 2：OAuth Device Flow -->
+        <div id="deviceLoginPanel" class="dialog-form" hidden>
+          <div class="form-field">
+            <label for="oauthClientIdInput">GitHub OAuth App Client ID <span class="label-muted">(需在 App 中开启 Enable Device Flow)</span></label>
+            <input type="text" id="oauthClientIdInput" placeholder="例如：Ov23liXXXXXXXXXXXXXX" autocomplete="off">
+          </div>
+
+          <div id="deviceCodeBox" class="device-code-box" hidden>
+            <p class="device-tip">请在打开的 GitHub 授权页输入以下 8 位设备验证码（已自动复制）：</p>
+            <div id="deviceUserCodeDisplay" class="device-code-digits">---- ----</div>
+            <p id="devicePollingStatus" class="device-polling-status">正在等待网页端确认授权...</p>
+          </div>
+
+          <footer class="dialog-footer">
+            <button type="button" id="cancelDeviceFlowBtn" class="btn-ghost" hidden>取消等待</button>
+            <div class="footer-spacer"></div>
+            <button type="button" id="startDeviceFlowBtn" class="btn-primary">获取验证码并跳转授权</button>
+          </footer>
+        </div>
+      </div>
+
+      <!-- 已登录视图 -->
+      <div id="syncLoggedInView" class="sync-view" hidden>
+        <div class="profile-card">
+          <img id="syncProfileAvatar" class="profile-avatar" alt="GitHub 头像" width="48" height="48">
+          <div class="profile-meta">
+            <div class="profile-name-row">
+              <strong id="syncProfileName" class="profile-name">GitHub 用户</strong>
+              <span class="online-badge">云同步已连接</span>
+            </div>
+            <div class="profile-links">
+              <span id="syncProfileLogin" class="profile-handle">@username</span>
+              <button type="button" id="viewGistOnGithubBtn" class="inline-link-btn" hidden>查看私有 Gist ↗</button>
+            </div>
+          </div>
+          <button type="button" id="logoutGithubBtn" class="btn-danger-outline">退出账号</button>
+        </div>
+
+        <div class="sync-metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">上次成功同步</span>
+            <strong id="lastSyncedTimeText" class="metric-value">刚刚</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">当前状态</span>
+            <strong id="syncDetailStateText" class="metric-value">本地与云端一致</strong>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="autoSyncCheckbox" checked>
+          <span>修改收藏后自动在后台静默同步至云端（推荐开启）</span>
+        </label>
+
+        <div class="sync-manual-actions">
+          <button type="button" id="syncAutoNowBtn" class="btn-primary">立即双向同步</button>
+          <button type="button" id="syncForcePushBtn" class="secondary-sm-btn">本地覆盖云端</button>
+          <button type="button" id="syncForcePullBtn" class="secondary-sm-btn">从云端恢复本机</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 模态框 4：导入 Chrome 原生书签（按文件夹 / 智能专题筛选如 PT 站点） ==================== -->
+  <dialog id="importDialog" class="glass-dialog dialog-lg" closedby="any" aria-labelledby="importDialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="importDialogTitle" class="dialog-title">从浏览器原生书签导入</h1>
+        <button type="button" class="dialog-close-btn" data-close-dialog="importDialog" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="auth-mode-tabs import-mode-tabs" role="tablist">
+        <button type="button" id="importTabSmart" class="auth-tab is-active" role="tab">✨ 智能筛选导入（一键提取 PT 站点等）</button>
+        <button type="button" id="importTabFolder" class="auth-tab" role="tab">按原书签文件夹导入</button>
+      </div>
+
+      <!-- 模式 1：智能筛选导入（一键提取 PT 站点 / 内网 / AI 等归入单独分类） -->
+      <div id="importSmartPanel" class="dialog-body">
+        <div class="smart-import-controls">
+          <div id="smartImportPresetChips" class="topic-tags-picker">
+            <button type="button" class="topic-tag-chip is-selected" data-preset="pt">PT 站点与种子</button>
+            <button type="button" class="topic-tag-chip" data-preset="lan">局域网内网服务</button>
+            <button type="button" class="topic-tag-chip" data-preset="ai">AI 与大模型</button>
+            <button type="button" class="topic-tag-chip" data-preset="dev">开发与技术</button>
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="smartImportKeywordInput">或输入自定义筛选词 <span class="label-muted">(选填，留空按上方预设扫描)</span></label>
+              <input type="text" id="smartImportKeywordInput" placeholder="如：种子 / tracker / 某个域名关键词" autocomplete="off">
+            </div>
+            <div class="form-field">
+              <label for="smartImportTargetCatInput">导入到分类名称</label>
+              <input type="text" id="smartImportTargetCatInput" value="PT 站点" maxlength="20" autocomplete="off">
+            </div>
+          </div>
+        </div>
+
+        <div class="classify-preview-head">
+          <span id="smartImportSummaryText" class="classify-summary-text">正在扫描浏览器书签...</span>
+          <div class="import-toolbar">
+            <button type="button" id="smartImportCheckAllBtn" class="text-link-btn">全选</button>
+            <button type="button" id="smartImportUncheckAllBtn" class="text-link-btn">取消全选</button>
+          </div>
+        </div>
+
+        <div id="smartImportResultList" class="native-folders-list"></div>
+      </div>
+
+      <!-- 模式 2：按原书签文件夹导入 -->
+      <div id="importFolderPanel" class="dialog-body" hidden>
+        <p class="dialog-desc">勾选需要导入到主页的书签文件夹，每个文件夹将自动归入对应分类，并自动跳过重复网址：</p>
+        <div class="import-toolbar">
+          <button type="button" id="selectAllFoldersBtn" class="text-link-btn">全选所有文件夹</button>
+          <button type="button" id="deselectAllFoldersBtn" class="text-link-btn">取消全选</button>
+        </div>
+        <div id="nativeFoldersList" class="native-folders-list"></div>
+      </div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn-ghost" data-close-dialog="importDialog">取消</button>
+        <button type="button" id="confirmImportNativeBtn" class="btn-primary">一键导入选中项</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- ==================== 模态框 5：主页个性化与本地备份设置 ==================== -->
+  <dialog id="settingsDialog" class="glass-dialog dialog-md" closedby="any" aria-labelledby="settingsDialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="settingsDialogTitle" class="dialog-title">外观个性化与数据管理</h1>
+        <button type="button" class="dialog-close-btn" data-close-dialog="settingsDialog" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="settings-sections">
+        <section class="setting-group">
+          <h2 class="setting-group-title">流光主题背景</h2>
+          <div id="wallpaperGallery" class="wallpaper-gallery"></div>
+        </section>
+
+        <section class="setting-group">
+          <h2 class="setting-group-title">外观与展示偏好</h2>
+          <div class="setting-item-row">
+            <span>色彩外观模式</span>
+            <div class="segmented-control" id="colorModeControl">
+              <button type="button" data-mode="dark">深色</button>
+              <button type="button" data-mode="light">浅色</button>
+              <button type="button" data-mode="auto">跟随系统</button>
+            </div>
+          </div>
+
+          <div class="setting-item-row">
+            <span>书签布局方案</span>
+            <div class="segmented-control" id="densityControl">
+              <button type="button" data-density="standard">通透信息卡片</button>
+              <button type="button" data-density="compact">悬浮大图标阵列</button>
+            </div>
+          </div>
+
+          <div class="setting-item-row">
+            <span>页面横向宽度（带鱼屏适配）</span>
+            <div class="segmented-control" id="widthControl">
+              <button type="button" data-width="wide">宽幅自适应</button>
+              <button type="button" data-width="full">超宽铺满</button>
+              <button type="button" data-width="normal">经典居中</button>
+            </div>
+          </div>
+
+          <div class="setting-item-row">
+            <span>每行显示数量</span>
+            <div class="segmented-control" id="columnsControl">
+              <button type="button" data-cols="auto">自适应</button>
+              <button type="button" data-cols="3">3列</button>
+              <button type="button" data-cols="4">4列</button>
+              <button type="button" data-cols="5">5列</button>
+              <button type="button" data-cols="6">6列</button>
+              <button type="button" data-cols="8">8列</button>
+            </div>
+          </div>
+
+          <div class="setting-item-row">
+            <span>卡片行高与间距</span>
+            <div class="segmented-control" id="cardSizeControl">
+              <button type="button" data-size="compact">紧凑</button>
+              <button type="button" data-size="comfortable">舒适</button>
+              <button type="button" data-size="spacious">宽大</button>
+            </div>
+          </div>
+
+          <label class="setting-switch-row">
+            <span>顶部显示数字时钟与农历日期</span>
+            <input type="checkbox" id="settingShowClock">
+          </label>
+
+          <div class="setting-item-row">
+            <span>时钟视觉风格</span>
+            <div class="segmented-control" id="clockStyleControl">
+              <button type="button" data-clock-style="aurora">极光</button>
+              <button type="button" data-clock-style="flip">翻页</button>
+              <button type="button" data-clock-style="neon">霓虹</button>
+              <button type="button" data-clock-style="editorial">衬线</button>
+            </div>
+          </div>
+
+          <label class="setting-switch-row">
+            <span>时钟显示秒数</span>
+            <input type="checkbox" id="settingShowSeconds">
+          </label>
+
+          <label class="setting-switch-row">
+            <span>点击收藏卡片时在新标签页中打开</span>
+            <input type="checkbox" id="settingOpenInNewTab">
+          </label>
+
+          <label class="setting-switch-row">
+            <span>使用高清矢量重绘的 PT 站点图标</span>
+            <input type="checkbox" id="settingUsePtHdIcons">
+          </label>
+        </section>
+
+        <section class="setting-group">
+          <h2 class="setting-group-title">智能分类与动态视图</h2>
+          <label class="setting-switch-row">
+            <span>新增收藏（弹窗 / 右键 / Alt+S）时自动智能匹配分类</span>
+            <input type="checkbox" id="settingAutoClassifyOnSave">
+          </label>
+          <label class="setting-switch-row">
+            <span>在分类栏首位显示「常用」高频访问动态视图</span>
+            <input type="checkbox" id="settingShowFrequentView">
+          </label>
+          <label class="setting-switch-row">
+            <span>在分类栏显示「最近」最新收藏动态视图</span>
+            <input type="checkbox" id="settingShowRecentView">
+          </label>
+        </section>
+
+        <section class="setting-group">
+          <h2 class="setting-group-title">本地离线备份与恢复</h2>
+          <p class="setting-subdesc">随时可将完整分类与书签导出为 JSON 文件保存到电脑，无需担心数据丢失。</p>
+          <div class="backup-btn-row">
+            <button type="button" id="exportJsonBtn" class="secondary-sm-btn">导出 JSON 备份文件</button>
+            <button type="button" id="triggerImportJsonBtn" class="secondary-sm-btn">从本地 JSON 文件恢复</button>
+            <input type="file" id="importJsonFileInput" accept=".json,application/json" hidden>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== 模态框 6：多维度智能自动分类沙盘向导 ==================== -->
+  <dialog id="classifyDialog" class="glass-dialog dialog-lg" closedby="any" aria-labelledby="classifyDialogTitle">
+    <div class="dialog-inner">
+      <header class="dialog-header">
+        <h1 id="classifyDialogTitle" class="dialog-title">多维度智能自动分类向导</h1>
+        <button type="button" class="dialog-close-btn" data-close-dialog="classifyDialog" aria-label="关闭窗口">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <!-- 上次整理快照一键回滚提示条 -->
+      <div id="undoClassifyBanner" class="undo-snapshot-banner" hidden>
+        <span id="undoClassifyBannerText">已保存上次整理前快照</span>
+        <button type="button" id="undoLastClassifyBtn" class="secondary-sm-btn">一键回滚到上次整理前</button>
+      </div>
+
+      <div class="classify-wizard-body">
+        <!-- 4 大维度视角卡片 -->
+        <div id="classifyDimensionCards" class="dimension-cards" role="radiogroup" aria-label="选择自动分类维度">
+          <button type="button" class="dim-card is-active" data-dimension="purpose">
+            <strong>按用途与行业领域</strong>
+            <span>智能识别 AI、开发、运维面板、影音、社区、设计等</span>
+          </button>
+          <button type="button" class="dim-card" data-dimension="network">
+            <strong>按网络与主机设备</strong>
+            <span>精准拆分局域网内网服务、同 IP 主机设备与公网网站</span>
+          </button>
+          <button type="button" class="dim-card" data-dimension="domain">
+            <strong>按同源站点聚合</strong>
+            <span>将同一主域名或同一内网主机的多条书签自动聚合成组</span>
+          </button>
+          <button type="button" class="dim-card" data-dimension="existing">
+            <strong>仅归入现有分类</strong>
+            <span>不建新分类，基于磁铁规则与同源记忆自动对号入座</span>
+          </button>
+        </div>
+
+        <!-- 整理范围与保护选项栏 -->
+        <div class="classify-options-bar">
+          <div class="segmented-control" id="classifyScopeControl">
+            <button type="button" data-scope="current" class="is-active">仅整理当前分类</button>
+            <button type="button" data-scope="all">重新整理全部分类</button>
+          </div>
+
+          <div class="classify-checks">
+            <label class="checkbox-row" id="splitLanHostOptionWrap" hidden>
+              <input type="checkbox" id="classifySplitLanByHost">
+              <span>同内网主机 IP (≥2条) 独立成组</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="classifySkipPinned" checked>
+              <span>锁定已置顶 (★) 不移动</span>
+            </label>
+            <label class="checkbox-row">
+              <input type="checkbox" id="classifyCleanEmpty">
+              <span>清理变空的旧分类</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 沙盘预览列表 -->
+        <div class="classify-preview-head">
+          <span id="classifySummaryText" class="classify-summary-text">正在生成分类预览...</span>
+          <div class="import-toolbar">
+            <button type="button" id="classifyCheckAllBtn" class="text-link-btn">全选待移动项</button>
+            <button type="button" id="classifyUncheckAllBtn" class="text-link-btn">全部取消勾选</button>
+          </div>
+        </div>
+
+        <div id="classifyPreviewList" class="classify-preview-list"></div>
+      </div>
+
+      <footer class="dialog-footer">
+        <button type="button" class="btn-ghost" data-close-dialog="classifyDialog">取消</button>
+        <button type="button" id="applyClassifyPlanBtn" class="btn-primary">确认应用智能分类</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <script src="fast-paint.js"></script>
+  <script type="module" src="newtab.js"></script>
+</body>
+</html>

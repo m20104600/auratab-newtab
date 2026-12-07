@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灵签主页 · 快捷收藏</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../icons/icon-48.png" alt="" class="brand-logo" width="22" height="22">
+        <span class="brand-title">灵签主页</span>
+        <span id="statusBadge" class="status-pill" hidden>已收藏</span>
+      </div>
+      <button type="button" id="openNewTabBtn" class="ghost-link-btn" title="打开新标签页主页">
+        <span>打开主页</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 系统页无法直接收藏时的提示面板 -->
+    <section id="unsupportedPanel" class="unsupported-panel" hidden>
+      <div class="unsupported-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="unsupported-title">当前为浏览器内部页面</p>
+      <p class="unsupported-desc">您仍可手动输入网址添加到灵签主页，或直接前往主页管理收藏。</p>
+      <button type="button" id="switchManualBtn" class="secondary-btn">手动添加网址</button>
+    </section>
+
+    <!-- 快捷收藏主表单 -->
+    <form id="bookmarkForm" class="popup-form">
+      <div class="preview-card">
+        <div class="icon-preview-box">
+          <img id="iconPreview" alt="网站图标" width="44" height="44">
+        </div>
+        <div class="preview-controls">
+          <div class="preview-tip" id="iconTypeLabel">智能识别高清图标</div>
+          <div class="icon-btn-group">
+            <button type="button" id="shuffleArtBtn" class="mini-btn" title="随机更换无文字艺术图形">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>
+              </svg>
+              <span>换款艺术图标</span>
+            </button>
+            <button type="button" id="resetFaviconBtn" class="mini-btn" hidden title="恢复网站默认图标">
+              恢复原图标
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="titleInput">名称</label>
+        <input type="text" id="titleInput" placeholder="输入收藏标题" required autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="urlInput">网址</label>
+        <input type="text" id="urlInput" placeholder="https://example.com" required autocomplete="off">
+      </div>
+
+      <div class="field">
+        <div class="field-label-row">
+          <div class="label-with-badge">
+            <label>收藏分类</label>
+            <span id="smartRecommendBadge" class="smart-badge" hidden></span>
+          </div>
+          <button type="button" id="toggleNewCatBtn" class="text-action-btn">+ 新建分类</button>
+        </div>
+        <div id="categoryChips" class="category-chips" role="radiogroup" aria-label="选择收藏分类"></div>
+        <div id="quickCatRow" class="quick-cat-row" hidden>
+          <input type="text" id="newCatInput" placeholder="输入新分类名称..." maxlength="18" autocomplete="off">
+          <button type="button" id="confirmNewCatBtn" class="mini-primary-btn">创建</button>
+        </div>
+      </div>
+
+      <div class="field-inline-grid">
+        <div class="field">
+          <label for="noteInput">简短备注 <span class="muted">(选填)</span></label>
+          <input type="text" id="noteInput" placeholder="用途或标签关键字..." maxlength="60" autocomplete="off">
+        </div>
+      </div>
+
+      <label class="pin-check-row">
+        <input type="checkbox" id="pinnedInput">
+        <span>置顶显示在该分类最前排</span>
+      </label>
+
+      <div id="toastBar" class="toast-bar" hidden></div>
+
+      <div class="action-footer">
+        <button type="button" id="removeBtn" class="danger-btn" hidden>移除收藏</button>
+        <button type="submit" id="saveBtn" class="primary-btn">保存到灵签主页</button>
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

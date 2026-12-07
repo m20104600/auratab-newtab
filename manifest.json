@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "灵签主页 AuraTab — 极简书签与云同步新标签页",
+  "short_name": "灵签主页",
+  "version": "1.0.0",
+  "description": "高颜值毛玻璃新标签页书签看板，内置无文字艺术图标生成引擎与聚合搜索，支持网页一键收藏与 GitHub 私有 Gist 跨设备登录同步。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "chrome_url_overrides": {
+    "newtab": "newtab/newtab.html"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "收藏当前网页到灵签主页 (Alt+S)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "commands": {
+    "quick-bookmark": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "一键收藏当前网页到灵签主页"
+    }
+  },
+  "permissions": [
+    "storage",
+    "favicon",
+    "contextMenus",
+    "alarms",
+    "activeTab"
+  ],
+  "optional_permissions": [
+    "bookmarks"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://github.com/*"
+  ]
+}
