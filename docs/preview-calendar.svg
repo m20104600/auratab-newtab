@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" width="680" height="480">
+  <defs>
+    <radialGradient id="cBg1" cx="18%" cy="12%" r="65%">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cBg2" cx="85%" cy="88%" r="60%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="todayGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <filter id="popShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <rect width="680" height="480" rx="20" fill="#0A0F1C"/>
+  <rect width="680" height="480" rx="20" fill="url(#cBg1)"/>
+  <rect width="680" height="480" rx="20" fill="url(#cBg2)"/>
+
+  <!-- 顶部高亮激活的日期胶囊 -->
+  <rect x="206" y="24" width="268" height="32" rx="16" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-opacity="0.55"/>
+  <text x="330" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="500">12月7日 · 星期一 · <tspan fill="#A5B4FC">丙午年 十月廿九</tspan></text>
+  <rect x="449" y="34" width="12" height="12" rx="2" fill="none" stroke="#818CF8" stroke-width="1.6"/>
+  <line x1="449" y1="38" x2="461" y2="38" stroke="#818CF8" stroke-width="1.4"/>
+
+  <!-- 悬浮毛玻璃农历月历弹层 -->
+  <g transform="translate(158, 70)" filter="url(#popShadow)">
+    <rect width="364" height="384" rx="18" fill="#111827" fill-opacity="0.94" stroke="#FFFFFF" stroke-opacity="0.18"/>
+
+    <!-- 月历头部 -->
+    <text x="20" y="34" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">2026年 12月</text>
+    <rect x="122" y="18" width="52" height="22" rx="11" fill="#6366F1" fill-opacity="0.2"/>
+    <text x="148" y="33" text-anchor="middle" fill="#A5B4FC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600">丙午年</text>
+
+    <rect x="256" y="16" width="26" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="269" y="34" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="15">‹</text>
+    <rect x="288" y="16" width="28" height="26" rx="8" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-opacity="0.35"/>
+    <text x="302" y="33" text-anchor="middle" fill="#A5B4FC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">今</text>
+    <rect x="322" y="16" width="26" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="335" y="34" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="15">›</text>
+
+    <!-- 星期表头 (周一 ~ 周日) -->
+    <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+      <text x="41" y="66" fill="#94A3B8">一</text>
+      <text x="88" y="66" fill="#94A3B8">二</text>
+      <text x="135" y="66" fill="#94A3B8">三</text>
+      <text x="182" y="66" fill="#94A3B8">四</text>
+      <text x="229" y="66" fill="#94A3B8">五</text>
+      <text x="276" y="66" fill="#F87171">六</text>
+      <text x="323" y="66" fill="#F87171">日</text>
+    </g>
+
+    <!-- 第 1 周 -->
+    <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+      <g opacity="0.35"><text x="41" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">30</text><text x="41" y="111" fill="#94A3B8" font-size="10">廿二</text></g>
+      <text x="88" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">1</text><text x="88" y="111" fill="#94A3B8" font-size="10">廿三</text>
+      <text x="135" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">2</text><text x="135" y="111" fill="#94A3B8" font-size="10">廿四</text>
+      <text x="182" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">3</text><text x="182" y="111" fill="#94A3B8" font-size="10">廿五</text>
+      <text x="229" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">4</text><text x="229" y="111" fill="#94A3B8" font-size="10">廿六</text>
+      <text x="276" y="96" fill="#FCA5A5" font-size="13.5" font-weight="600">5</text><text x="276" y="111" fill="#94A3B8" font-size="10">廿七</text>
+      <text x="323" y="96" fill="#FCA5A5" font-size="13.5" font-weight="600">6</text><text x="323" y="111" fill="#94A3B8" font-size="10">廿八</text>
+
+      <!-- 第 2 周（7日高亮今天） -->
+      <rect x="19" y="126" width="44" height="42" rx="10" fill="url(#todayGrad)"/>
+      <text x="41" y="144" fill="#FFFFFF" font-size="13.5" font-weight="700">7</text><text x="41" y="159" fill="#E0E7FF" font-size="10" font-weight="600">廿九</text>
+      <text x="88" y="144" fill="#F8FAFC" font-size="13.5" font-weight="600">8</text><text x="88" y="159" fill="#94A3B8" font-size="10">三十</text>
+      <text x="135" y="144" fill="#F8FAFC" font-size="13.5" font-weight="600">9</text><text x="135" y="159" fill="#38BDF8" font-size="10" font-weight="600">冬月</text>
+      <text x="182" y="144" fill="#F8FAFC" font-size="13.5" font-weight="600">10</text><text x="182" y="159" fill="#94A3B8" font-size="10">初二</text>
+      <text x="229" y="144" fill="#F8FAFC" font-size="13.5" font-weight="600">11</text><text x="229" y="159" fill="#94A3B8" font-size="10">初三</text>
+      <text x="276" y="144" fill="#FCA5A5" font-size="13.5" font-weight="600">12</text><text x="276" y="159" fill="#94A3B8" font-size="10">初四</text>
+      <text x="323" y="144" fill="#FCA5A5" font-size="13.5" font-weight="600">13</text><text x="323" y="159" fill="#94A3B8" font-size="10">初五</text>
+
+      <!-- 第 3 周 -->
+      <text x="41" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">14</text><text x="41" y="207" fill="#94A3B8" font-size="10">初六</text>
+      <text x="88" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">15</text><text x="88" y="207" fill="#94A3B8" font-size="10">初七</text>
+      <text x="135" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">16</text><text x="135" y="207" fill="#94A3B8" font-size="10">初八</text>
+      <text x="182" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">17</text><text x="182" y="207" fill="#94A3B8" font-size="10">初九</text>
+      <text x="229" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">18</text><text x="229" y="207" fill="#94A3B8" font-size="10">初十</text>
+      <text x="276" y="192" fill="#FCA5A5" font-size="13.5" font-weight="600">19</text><text x="276" y="207" fill="#94A3B8" font-size="10">十一</text>
+      <text x="323" y="192" fill="#FCA5A5" font-size="13.5" font-weight="600">20</text><text x="323" y="207" fill="#94A3B8" font-size="10">十二</text>
+
+      <!-- 第 4 周 -->
+      <text x="41" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">21</text><text x="41" y="255" fill="#94A3B8" font-size="10">十三</text>
+      <text x="88" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">22</text><text x="88" y="255" fill="#94A3B8" font-size="10">十四</text>
+      <text x="135" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">23</text><text x="135" y="255" fill="#94A3B8" font-size="10">十五</text>
+      <text x="182" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">24</text><text x="182" y="255" fill="#94A3B8" font-size="10">十六</text>
+      <text x="229" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">25</text><text x="229" y="255" fill="#38BDF8" font-size="10" font-weight="600">圣诞节</text>
+      <text x="276" y="240" fill="#FCA5A5" font-size="13.5" font-weight="600">26</text><text x="276" y="255" fill="#94A3B8" font-size="10">十八</text>
+      <text x="323" y="240" fill="#FCA5A5" font-size="13.5" font-weight="600">27</text><text x="323" y="255" fill="#94A3B8" font-size="10">十九</text>
+
+      <!-- 第 5 周 -->
+      <text x="41" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">28</text><text x="41" y="303" fill="#94A3B8" font-size="10">二十</text>
+      <text x="88" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">29</text><text x="88" y="303" fill="#94A3B8" font-size="10">廿一</text>
+      <text x="135" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">30</text><text x="135" y="303" fill="#94A3B8" font-size="10">廿二</text>
+      <text x="182" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">31</text><text x="182" y="303" fill="#94A3B8" font-size="10">廿三</text>
+      <g opacity="0.35"><text x="229" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">1</text><text x="229" y="303" fill="#38BDF8" font-size="10">元旦</text></g>
+      <g opacity="0.35"><text x="276" y="288" fill="#FCA5A5" font-size="13.5" font-weight="600">2</text><text x="276" y="303" fill="#94A3B8" font-size="10">廿五</text></g>
+      <g opacity="0.35"><text x="323" y="288" fill="#FCA5A5" font-size="13.5" font-weight="600">3</text><text x="323" y="303" fill="#94A3B8" font-size="10">廿六</text></g>
+    </g>
+
+    <!-- 底部详情栏 -->
+    <line x1="16" y1="334" x2="348" y2="334" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <text x="182" y="362" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5">2026年12月7日 · 星期一 · 丙午年 十月廿九</text>
+  </g>
+</svg>
