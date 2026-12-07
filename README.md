@@ -9,13 +9,16 @@
 ## 界面预览
 
 ### 主页总览（带鱼屏宽幅卡片视图 + 霓虹时钟 + 智能分类）
+
 ![灵签主页 AuraTab 主界面预览](docs/preview-main.svg)
 
-### 悬浮毛玻璃农历月历（点击日期胶囊展开，不占主页空间）
-![悬浮农历月历展示](docs/preview-calendar.svg)
-
 ### 4 款时钟视觉风格（支持秒数显示 & 点击时间一键切换）
+
 ![4 款时钟视觉风格展示](docs/preview-clock-styles.svg)
+
+### 悬浮毛玻璃农历月历（点击日期胶囊展开，不占主页空间）
+
+![悬浮农历月历展示](docs/preview-calendar.svg)
 
 ---
 
@@ -61,19 +64,24 @@
 
 ---
 
-## 快速安装（免编译，加载即用）
+## 快速安装（免编译，解压即用）
 
-1. 下载或克隆本仓库到本地：
+### 方式一：下载 Release 压缩包（推荐）
 
-   ```bash
-   git clone https://github.com/m20104600/auratab-newtab.git
-   ```
-
+1. 前往 [Releases 页面](https://github.com/m20104600/auratab-newtab/releases/latest) 下载最新的 `auratab-newtab-v1.0.0.zip` 并解压到本地任意文件夹。
 2. 打开 Chrome / Edge / Brave 等 Chromium 内核浏览器，地址栏访问：
    `chrome://extensions/`
 3. 开启页面右上角的 **「开发者模式」**。
-4. 点击左上角 **「加载已解压的扩展程序」**，选择本项目根目录。
+4. 点击左上角 **「加载已解压的扩展程序」**，选择刚刚解压出来的文件夹（包含 `manifest.json` 的目录）。
 5. 按 `Ctrl + T` 打开新标签页，如浏览器提示是否保留更改，点击 **「保留」** 即可开始使用。
+
+### 方式二：Git 克隆源码
+
+```bash
+git clone https://github.com/m20104600/auratab-newtab.git
+```
+
+然后按上述第 2~5 步加载该项目根目录即可。
 
 > 建议在浏览器右上角扩展列表中将 **灵签主页** 固定到工具栏，以便随时点击收藏当前网页。
 
