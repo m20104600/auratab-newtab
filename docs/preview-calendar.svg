@@ -1,49 +1,233 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 480" width="680" height="480">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
   <defs>
-    <radialGradient id="cBg1" cx="18%" cy="12%" r="65%">
-      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.42"/>
+    <radialGradient id="orb1" cx="12%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="cBg2" cx="85%" cy="88%" r="60%">
-      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+    <radialGradient id="orb2" cx="88%" cy="88%" r="52%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.3"/>
       <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="todayGrad" x1="0" y1="0" x2="1" y2="1">
+    <radialGradient id="orb3" cx="55%" cy="35%" r="42%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0A0F1C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#6366F1"/>
       <stop offset="100%" stop-color="#4F46E5"/>
     </linearGradient>
-    <filter id="popShadow" x="-15%" y="-10%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity="0.55"/>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="art1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient>
+    <linearGradient id="art2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+    <linearGradient id="art3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#14B8A6"/></linearGradient>
+    <linearGradient id="art4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EA580C"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient>
+    <linearGradient id="art5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EC4899"/><stop offset="100%" stop-color="#F43F5E"/></linearGradient>
+    <linearGradient id="art6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient>
+    <filter id="clockGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="popShadow" x="-15%" y="-10%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="22" stdDeviation="22" flood-color="#000000" flood-opacity="0.65"/>
     </filter>
   </defs>
 
-  <rect width="680" height="480" rx="20" fill="#0A0F1C"/>
-  <rect width="680" height="480" rx="20" fill="url(#cBg1)"/>
-  <rect width="680" height="480" rx="20" fill="url(#cBg2)"/>
+  <!-- 背景画布 -->
+  <rect width="1200" height="720" rx="20" fill="#0A0F1C"/>
+  <rect width="1200" height="720" rx="20" fill="url(#orb1)"/>
+  <rect width="1200" height="720" rx="20" fill="url(#orb2)"/>
+  <rect width="1200" height="720" rx="20" fill="url(#orb3)"/>
 
-  <!-- 顶部高亮激活的日期胶囊 -->
-  <rect x="206" y="24" width="268" height="32" rx="16" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-opacity="0.55"/>
-  <text x="330" y="45" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="13" font-weight="500">12月7日 · 星期一 · <tspan fill="#A5B4FC">丙午年 十月廿九</tspan></text>
-  <rect x="449" y="34" width="12" height="12" rx="2" fill="none" stroke="#818CF8" stroke-width="1.6"/>
-  <line x1="449" y1="38" x2="461" y2="38" stroke="#818CF8" stroke-width="1.4"/>
+  <!-- 顶部导航栏 -->
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <rect x="44" y="24" width="24" height="24" rx="6" fill="url(#logoGrad)"/>
+    <path d="M51 30h10v13l-5-3.2L51 43V30z" fill="#FFFFFF" fill-opacity="0.95"/>
+    <text x="76" y="41" fill="#F8FAFC" font-size="15" font-weight="700">灵签主页</text>
 
-  <!-- 悬浮毛玻璃农历月历弹层 -->
-  <g transform="translate(158, 70)" filter="url(#popShadow)">
-    <rect width="364" height="384" rx="18" fill="#111827" fill-opacity="0.94" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <rect x="152" y="21" width="88" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="196" y="40" text-anchor="middle" fill="#E2E8F0" font-size="12.5" font-weight="500">+ 添加收藏</text>
 
-    <!-- 月历头部 -->
+    <rect x="250" y="21" width="84" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="292" y="40" text-anchor="middle" fill="#E2E8F0" font-size="12.5" font-weight="500">导入书签</text>
+
+    <rect x="344" y="21" width="90" height="30" rx="15" fill="#6366F1" fill-opacity="0.16" stroke="#818CF8" stroke-opacity="0.38"/>
+    <text x="389" y="40" text-anchor="middle" fill="#E0E7FF" font-size="12.5" font-weight="600">✨ 智能分类</text>
+
+    <rect x="812" y="21" width="132" height="30" rx="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <circle cx="831" cy="36" r="4" fill="#10B981"/>
+    <text x="886" y="40" text-anchor="middle" fill="#F1F5F9" font-size="12.5" font-weight="600">auratab-user</text>
+
+    <circle cx="966" cy="36" r="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="966" y="40.5" text-anchor="middle" fill="#94A3B8" font-size="13">↻</text>
+
+    <rect x="992" y="20" width="102" height="32" rx="16" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <rect x="995" y="23" width="48" height="26" rx="13" fill="url(#accentGrad)"/>
+    <text x="1019" y="40" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="600">卡片</text>
+    <text x="1068" y="40" text-anchor="middle" fill="#94A3B8" font-size="12">图标</text>
+
+    <circle cx="1116" cy="36" r="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="1116" y="40.5" text-anchor="middle" fill="#94A3B8" font-size="13">☾</text>
+
+    <circle cx="1154" cy="36" r="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="1154" y="40.5" text-anchor="middle" fill="#94A3B8" font-size="13">⚙</text>
+  </g>
+
+  <!-- 英雄区：霓虹时钟 + 搜索框 -->
+  <g text-anchor="middle" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="582" y="132" fill="#E0F2FE" filter="url(#clockGlow)" font-family="Consolas, ui-monospace, monospace" font-size="56" font-weight="700" letter-spacing="2">23:19</text>
+    <text x="686" y="132" fill="#38BDF8" filter="url(#clockGlow)" font-family="Consolas, ui-monospace, monospace" font-size="24" font-weight="600">:40</text>
+
+    <rect x="300" y="192" width="600" height="46" rx="15" fill="#FFFFFF" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.13"/>
+    <rect x="310" y="199" width="70" height="32" rx="10" fill="#FFFFFF" fill-opacity="0.08"/>
+    <text x="345" y="220" fill="#F1F5F9" font-size="12.5" font-weight="600">Bing ▾</text>
+    <text x="396" y="220" text-anchor="start" fill="#94A3B8" font-size="13.5">使用必应搜索，或直接筛选已收藏书签...</text>
+    <rect x="842" y="204" width="46" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <text x="865" y="219" fill="#94A3B8" font-size="11">Ctrl K</text>
+  </g>
+
+  <!-- 分类胶囊栏 -->
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5" text-anchor="middle">
+    <rect x="198" y="262" width="84" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.05" stroke="#F59E0B" stroke-opacity="0.35"/>
+    <text x="240" y="283.5" fill="#FDE68A" font-weight="500">常用 · 8</text>
+
+    <rect x="292" y="262" width="108" height="34" rx="17" fill="url(#accentGrad)"/>
+    <text x="346" y="283.5" fill="#FFFFFF" font-weight="600">常用精选 · 11</text>
+
+    <rect x="410" y="262" width="102" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <text x="461" y="283.5" fill="#CBD5E1">开发技术 · 6</text>
+
+    <rect x="522" y="262" width="96" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <text x="570" y="283.5" fill="#CBD5E1">AI 效率 · 4</text>
+
+    <rect x="628" y="262" width="102" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <text x="679" y="283.5" fill="#CBD5E1">设计灵感 · 4</text>
+
+    <rect x="740" y="262" width="102" height="34" rx="17" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.11"/>
+    <text x="791" y="283.5" fill="#CBD5E1">内网服务 · 6</text>
+
+    <rect x="852" y="262" width="76" height="34" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-dasharray="4 3"/>
+    <text x="890" y="283.5" fill="#94A3B8">打开全部</text>
+
+    <rect x="938" y="262" width="68" height="34" rx="17" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-dasharray="4 3"/>
+    <text x="972" y="283.5" fill="#94A3B8">+ 新分类</text>
+  </g>
+
+  <!-- 书签卡片网格（完整主页背景层） -->
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+    <g transform="translate(64, 326)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="#F8FAFC"/>
+      <circle cx="38" cy="42" r="14" fill="#18181B"/><circle cx="38" cy="40" r="8" fill="#F8FAFC"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600"><tspan fill="#FBBF24">★ </tspan>GitHub</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">代码托管与开源协作</text>
+    </g>
+    <g transform="translate(338, 326)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art1)"/>
+      <circle cx="38" cy="42" r="12" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1.5"/>
+      <circle cx="38" cy="42" r="5" fill="#FFFFFF" fill-opacity="0.9"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">MDN Web Docs</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">developer.mozilla.org</text>
+    </g>
+    <g transform="translate(612, 326)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art3)"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">AI 对话助手</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">大模型对话与代码辅助</text>
+    </g>
+    <g transform="translate(886, 326)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art2)"/>
+      <circle cx="35" cy="44" r="10" fill="#FFFFFF" fill-opacity="0.24" stroke="#FFFFFF" stroke-opacity="0.5"/>
+      <circle cx="43" cy="36" r="7" fill="#FBCFE8" fill-opacity="0.55" stroke="#FFFFFF" stroke-opacity="0.7"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">Figma</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">在线协作界面设计</text>
+    </g>
+
+    <g transform="translate(64, 430)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art6)"/>
+      <polygon points="38,29 49,35.5 38,42 27,35.5" fill="#FFFFFF" fill-opacity="0.9"/>
+      <polygon points="27,35.5 38,42 38,54 27,47.5" fill="#FFFFFF" fill-opacity="0.5"/>
+      <polygon points="49,35.5 49,47.5 38,54 38,42" fill="#FFFFFF" fill-opacity="0.25"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">本地开发控制台</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">localhost:3000 · 自动艺术图标</text>
+    </g>
+    <g transform="translate(338, 430)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art4)"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">NAS 存储中心</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">nas.local</text>
+    </g>
+    <g transform="translate(612, 430)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art1)"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">Docker Hub</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">hub.docker.com</text>
+    </g>
+    <g transform="translate(886, 430)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art5)"/>
+      <circle cx="38" cy="42" r="13" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5"/>
+      <circle cx="38" cy="42" r="4.5" fill="#FFFFFF" fill-opacity="0.9"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">Dribbble</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">UI 与视觉设计作品集</text>
+    </g>
+
+    <g transform="translate(64, 534)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art4)"/>
+      <path d="M27 52V41a11 11 0 0 1 22 0v11H27z" fill="#FFFFFF" fill-opacity="0.28" stroke="#FFFFFF" stroke-opacity="0.55"/>
+      <circle cx="38" cy="35" r="4.5" fill="#FFFFFF" fill-opacity="0.9"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">Stack Overflow</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">stackoverflow.com</text>
+    </g>
+    <g transform="translate(338, 534)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="#F8FAFC"/>
+      <polygon points="38,31 50,51 26,51" fill="#0F172A"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">Vercel</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">暗色图标自动白底衬</text>
+    </g>
+    <g transform="translate(612, 534)">
+      <rect width="250" height="84" rx="16" fill="#FFFFFF" fill-opacity="0.042" stroke="#FFFFFF" stroke-opacity="0.075"/>
+      <rect x="16" y="20" width="44" height="44" rx="12" fill="url(#art3)"/>
+      <text x="74" y="38" fill="#F8FAFC" font-size="14" font-weight="600">路由器控制台</text>
+      <text x="74" y="58" fill="#94A3B8" font-size="12">router.local</text>
+    </g>
+    <g transform="translate(886, 534)">
+      <rect width="250" height="84" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 5"/>
+      <text x="125" y="47" text-anchor="middle" fill="#94A3B8" font-size="13.5" font-weight="500">+ 添加收藏</text>
+    </g>
+  </g>
+
+  <!-- 高亮激活态日期胶囊 -->
+  <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+    <rect x="462" y="147" width="276" height="30" rx="15" fill="#4F46E5" fill-opacity="0.3" stroke="#818CF8" stroke-opacity="0.8" stroke-width="1.2"/>
+    <text x="592" y="166.5" fill="#FFFFFF" font-size="12.5" font-weight="500">12月7日 · 星期一 · <tspan fill="#C7D2FE">丙午年 十月廿九</tspan></text>
+    <rect x="716" y="156" width="11" height="11" rx="2" fill="none" stroke="#A5B4FC" stroke-width="1.5"/>
+    <line x1="716" y1="160" x2="727" y2="160" stroke="#A5B4FC" stroke-width="1.3"/>
+  </g>
+
+  <!-- 悬浮叠加在主页之上的毛玻璃农历月历弹层 -->
+  <g transform="translate(418, 188)" filter="url(#popShadow)">
+    <rect width="364" height="384" rx="18" fill="#0F172A" fill-opacity="0.96" stroke="#818CF8" stroke-opacity="0.38" stroke-width="1.2"/>
+
     <text x="20" y="34" fill="#F8FAFC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="700">2026年 12月</text>
-    <rect x="122" y="18" width="52" height="22" rx="11" fill="#6366F1" fill-opacity="0.2"/>
+    <rect x="122" y="18" width="52" height="22" rx="11" fill="#6366F1" fill-opacity="0.22"/>
     <text x="148" y="33" text-anchor="middle" fill="#A5B4FC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="11.5" font-weight="600">丙午年</text>
 
     <rect x="256" y="16" width="26" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
     <text x="269" y="34" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="15">‹</text>
-    <rect x="288" y="16" width="28" height="26" rx="8" fill="#6366F1" fill-opacity="0.2" stroke="#818CF8" stroke-opacity="0.35"/>
-    <text x="302" y="33" text-anchor="middle" fill="#A5B4FC" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">今</text>
+    <rect x="288" y="16" width="28" height="26" rx="8" fill="#6366F1" fill-opacity="0.24" stroke="#818CF8" stroke-opacity="0.4"/>
+    <text x="302" y="33" text-anchor="middle" fill="#C7D2FE" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="700">今</text>
     <rect x="322" y="16" width="26" height="26" rx="8" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
     <text x="335" y="34" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, sans-serif" font-size="15">›</text>
 
-    <!-- 星期表头 (周一 ~ 周日) -->
     <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12" font-weight="600" text-anchor="middle">
       <text x="41" y="66" fill="#94A3B8">一</text>
       <text x="88" y="66" fill="#94A3B8">二</text>
@@ -54,7 +238,6 @@
       <text x="323" y="66" fill="#F87171">日</text>
     </g>
 
-    <!-- 第 1 周 -->
     <g font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
       <g opacity="0.35"><text x="41" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">30</text><text x="41" y="111" fill="#94A3B8" font-size="10">廿二</text></g>
       <text x="88" y="96" fill="#F8FAFC" font-size="13.5" font-weight="600">1</text><text x="88" y="111" fill="#94A3B8" font-size="10">廿三</text>
@@ -64,8 +247,7 @@
       <text x="276" y="96" fill="#FCA5A5" font-size="13.5" font-weight="600">5</text><text x="276" y="111" fill="#94A3B8" font-size="10">廿七</text>
       <text x="323" y="96" fill="#FCA5A5" font-size="13.5" font-weight="600">6</text><text x="323" y="111" fill="#94A3B8" font-size="10">廿八</text>
 
-      <!-- 第 2 周（7日高亮今天） -->
-      <rect x="19" y="126" width="44" height="42" rx="10" fill="url(#todayGrad)"/>
+      <rect x="19" y="126" width="44" height="42" rx="10" fill="url(#accentGrad)"/>
       <text x="41" y="144" fill="#FFFFFF" font-size="13.5" font-weight="700">7</text><text x="41" y="159" fill="#E0E7FF" font-size="10" font-weight="600">廿九</text>
       <text x="88" y="144" fill="#F8FAFC" font-size="13.5" font-weight="600">8</text><text x="88" y="159" fill="#94A3B8" font-size="10">三十</text>
       <text x="135" y="144" fill="#F8FAFC" font-size="13.5" font-weight="600">9</text><text x="135" y="159" fill="#38BDF8" font-size="10" font-weight="600">冬月</text>
@@ -74,7 +256,6 @@
       <text x="276" y="144" fill="#FCA5A5" font-size="13.5" font-weight="600">12</text><text x="276" y="159" fill="#94A3B8" font-size="10">初四</text>
       <text x="323" y="144" fill="#FCA5A5" font-size="13.5" font-weight="600">13</text><text x="323" y="159" fill="#94A3B8" font-size="10">初五</text>
 
-      <!-- 第 3 周 -->
       <text x="41" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">14</text><text x="41" y="207" fill="#94A3B8" font-size="10">初六</text>
       <text x="88" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">15</text><text x="88" y="207" fill="#94A3B8" font-size="10">初七</text>
       <text x="135" y="192" fill="#F8FAFC" font-size="13.5" font-weight="600">16</text><text x="135" y="207" fill="#94A3B8" font-size="10">初八</text>
@@ -83,7 +264,6 @@
       <text x="276" y="192" fill="#FCA5A5" font-size="13.5" font-weight="600">19</text><text x="276" y="207" fill="#94A3B8" font-size="10">十一</text>
       <text x="323" y="192" fill="#FCA5A5" font-size="13.5" font-weight="600">20</text><text x="323" y="207" fill="#94A3B8" font-size="10">十二</text>
 
-      <!-- 第 4 周 -->
       <text x="41" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">21</text><text x="41" y="255" fill="#94A3B8" font-size="10">十三</text>
       <text x="88" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">22</text><text x="88" y="255" fill="#94A3B8" font-size="10">十四</text>
       <text x="135" y="240" fill="#F8FAFC" font-size="13.5" font-weight="600">23</text><text x="135" y="255" fill="#94A3B8" font-size="10">十五</text>
@@ -92,7 +272,6 @@
       <text x="276" y="240" fill="#FCA5A5" font-size="13.5" font-weight="600">26</text><text x="276" y="255" fill="#94A3B8" font-size="10">十八</text>
       <text x="323" y="240" fill="#FCA5A5" font-size="13.5" font-weight="600">27</text><text x="323" y="255" fill="#94A3B8" font-size="10">十九</text>
 
-      <!-- 第 5 周 -->
       <text x="41" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">28</text><text x="41" y="303" fill="#94A3B8" font-size="10">二十</text>
       <text x="88" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">29</text><text x="88" y="303" fill="#94A3B8" font-size="10">廿一</text>
       <text x="135" y="288" fill="#F8FAFC" font-size="13.5" font-weight="600">30</text><text x="135" y="303" fill="#94A3B8" font-size="10">廿二</text>
@@ -102,7 +281,6 @@
       <g opacity="0.35"><text x="323" y="288" fill="#FCA5A5" font-size="13.5" font-weight="600">3</text><text x="323" y="303" fill="#94A3B8" font-size="10">廿六</text></g>
     </g>
 
-    <!-- 底部详情栏 -->
     <line x1="16" y1="334" x2="348" y2="334" stroke="#FFFFFF" stroke-opacity="0.1"/>
     <text x="182" y="362" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="12.5">2026年12月7日 · 星期一 · 丙午年 十月廿九</text>
   </g>
